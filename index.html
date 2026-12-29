@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
+<title>SHAF CALC — Scientific Suite</title>
+<style>
+:root{--bg:#080a0f;--panel:#11151e;--panel2:#171d28;--line:rgba(222,190,126,.18);--gold:#d8b879;--gold2:#f1d9a6;--text:#f4f0e8;--muted:#a6a3a0;--green:#a8d7b2;--red:#ff9e9e;--shadow:0 18px 55px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#24202a 0,#0b0d13 35%,#07090d 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1100px;margin:auto;padding:18px 14px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px 20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border:1px solid #9c8050;border-radius:15px;display:grid;place-items:center;color:var(--gold2);font-weight:900;letter-spacing:-2px;background:linear-gradient(145deg,#25212a,#0d1017);box-shadow:0 5px 25px #0008}.brand h1{font-size:19px;letter-spacing:2.7px;margin:0}.brand p{font-size:11px;color:var(--muted);margin:3px 0 0;letter-spacing:.5px}.status{font-size:10px;letter-spacing:1px;color:var(--green);border:1px solid #42624b;border-radius:99px;padding:7px 10px}
+.nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;scrollbar-width:none}.nav button{white-space:nowrap;border:1px solid var(--line);background:#11151dcc;color:#c7c1b5;padding:10px 14px;border-radius:12px;font-size:12px}.nav button.active{background:linear-gradient(135deg,#d7b879,#9b7947);color:#17130d;border-color:transparent;font-weight:800}
+.panel{background:linear-gradient(145deg,rgba(23,28,39,.97),rgba(12,15,22,.98));border:1px solid var(--line);border-radius:22px;padding:17px;margin:10px 0 16px;box-shadow:var(--shadow)}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:800}.heading{font-family:Georgia,serif;font-size:23px;font-weight:500;margin:5px 0 4px}.sub{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 14px}
+.screen{background:linear-gradient(145deg,#090c12,#111722);border:1px solid #303440;border-radius:17px;padding:15px;margin:12px 0}.screenline{display:flex;justify-content:space-between;color:var(--gold);font-size:11px}.expression{min-height:28px;text-align:right;color:#c5c0b6;font-size:16px;overflow-wrap:anywhere;margin-top:9px}.result{font-size:34px;text-align:right;min-height:45px;font-weight:600;letter-spacing:.5px;overflow-wrap:anywhere}.keygrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.key{min-height:48px;border:1px solid #343744;border-radius:13px;background:linear-gradient(145deg,#202633,#151a24);color:#eee8dc;font-weight:650;font-size:14px;box-shadow:0 4px 10px #0004}.key.fn{color:var(--gold2);background:linear-gradient(145deg,#25242a,#171922)}.key.op{color:var(--gold);font-size:18px}.key.danger{color:#ffb2a8}.key.equal{background:linear-gradient(135deg,#e4c78d,#a77f49);color:#17120a;border:0;font-size:19px}.key:active,.action:active{transform:scale(.97)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:110px;margin:8px 0}.field label{font-size:11px;color:var(--gold)}input,select{width:100%;background:#090d14;border:1px solid #343a47;color:var(--text);border-radius:11px;padding:12px;outline:none}input:focus,select:focus{border-color:var(--gold)}.action{border:1px solid #9d8053;background:linear-gradient(135deg,#d9bd83,#a17c49);color:#18130c;padding:11px 15px;border-radius:11px;font-weight:800;font-size:12px}.secondary{background:#171d28;color:var(--gold2);border:1px solid var(--line)}.resultbox{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0b1018;color:var(--green);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.hidden{display:none!important}.toolgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tool{background:#0d121b;border:1px solid #292f3b;border-radius:16px;padding:13px}.tool h3{font-size:14px;margin:0 0 5px;color:var(--gold2)}.tool p{font-size:11px;color:var(--muted);line-height:1.5;margin:0 0 8px}.tool .action{margin-top:7px}.formula-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}.formula-list{display:grid;gap:9px;margin-top:13px}.formula{border:1px solid #2b303c;border-radius:14px;padding:13px;background:#0b1018}.formula h4{margin:0 0 8px;color:var(--gold2);font-size:13px}.equation{font-family:Georgia,serif;color:#f2d9a5;font-size:17px;line-height:1.7;overflow-wrap:anywhere}.meaning{font-size:11px;color:#b9b7b1;line-height:1.6;margin-top:5px}.tag{display:inline-block;color:#aeb8c6;border:1px solid #343b49;border-radius:99px;padding:3px 7px;font-size:9px;margin:4px 4px 0 0}
+footer{text-align:center;color:#777982;font-size:10px;letter-spacing:1px;padding:22px 0}.muted{color:var(--muted)}.history{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #272d38;padding:9px 2px;font-size:12px}.history button{background:none;border:0;color:var(--gold);text-align:right}.small{font-size:10px;color:var(--muted);line-height:1.6}
+@media(min-width:760px){.app{padding:26px 24px 70px}.panel{padding:22px}.toolgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.key{min-height:57px;font-size:16px}.result{font-size:42px}}
+@media(max-width:420px){.app{padding:12px 10px 40px}.panel{padding:13px}.heading{font-size:21px}.keygrid{gap:6px}.key{min-height:45px;font-size:12px}.toolgrid{grid-template-columns:1fr}.formula-controls{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">SC</div><div><h1>SHAF CALC</h1><p>SCIENTIFIC CALCULATOR • HSC SCIENCE • EVERYDAY TOOLS</p></div></div><div class="status" id="netstatus">READY</div></header>
+<nav class="nav">
+<button class="active" data-page="calc">Calculator</button><button data-page="currency">Currency</button><button data-page="formula">HSC Formula Book</button><button data-page="tools">Other Tools</button>
+</nav>
+
+<section id="page-calc" class="page">
+<div class="panel">
+<div class="eyebrow">ALL IN ONE · SCIENTIFIC ENGINE</div><div class="heading">Scientific Calculator</div><p class="sub">সঠিক bracket ব্যবহার করে expression লিখো। DEG/RAD মোড পরিবর্তন করা যাবে।</p>
+<div class="screen"><div class="screenline"><span id="angle">DEG MODE</span><span id="calcstate">READY</span></div><div class="expression" id="expr"></div><div class="result" id="display">0</div></div>
+<div class="keygrid" id="keys">
+<button class="key fn" data-v="DEG">DEG</button><button class="key fn" data-v="RAD">RAD</button><button class="key fn" data-v="Ans">Ans</button><button class="key fn" data-v="π">π</button><button class="key fn" data-v="e">e</button>
+<button class="key fn" data-v="sin(">sin</button><button class="key fn" data-v="cos(">cos</button><button class="key fn" data-v="tan(">tan</button><button class="key fn" data-v="sqrt(">√</button><button class="key danger" data-v="AC">AC</button>
+<button class="key fn" data-v="asin(">sin⁻¹</button><button class="key fn" data-v="acos(">cos⁻¹</button><button class="key fn" data-v="atan(">tan⁻¹</button><button class="key fn" data-v="^2">x²</button><button class="key danger" data-v="DEL">⌫</button>
+<button class="key fn" data-v="10^(">10ˣ</button><button class="key fn" data-v="exp(">eˣ</button><button class="key fn" data-v="abs("> |x| </button><button class="key fn" data-v="1/(">1/x</button><button class="key fn" data-v="^3">x³</button>
+<button class="key fn" data-v="log(">log</button><button class="key fn" data-v="ln(">ln</button><button class="key fn" data-v="("> ( </button><button class="key op" data-v="/">÷</button><button class="key op" data-v="*">×</button>
+<button class="key" data-v="7">7</button><button class="key" data-v="8">8</button><button class="key" data-v="9">9</button><button class="key fn" data-v="^">xʸ</button><button class="key op" data-v="-">−</button>
+<button class="key" data-v="4">4</button><button class="key" data-v="5">5</button><button class="key" data-v="6">6</button><button class="key fn" data-v="!">x!</button><button class="key op" data-v="+">+</button>
+<button class="key" data-v="1">1</button><button class="key" data-v="2">2</button><button class="key" data-v="3">3</button><button class="key fn" data-v="%">%</button><button class="key op" data-v=")">)</button>
+<button class="key" data-v="0">0</button><button class="key" data-v=".">.</button><button class="key fn" data-v="," style="display:none">,</button><button class="key fn" data-v="Ans">Ans</button><button class="key equal" data-v="=">=</button>
+</div>
+</div>
+<div class="panel"><div class="row" style="justify-content:space-between"><div><div class="eyebrow">RECENT CALCULATIONS</div><div class="heading" style="font-size:18px">History</div></div><button class="action secondary" id="clearHistory">Clear history</button></div><div id="history" class="small">এখনো কোনো হিসাব নেই।</div></div>
+</section>
+
+<section id="page-currency" class="page hidden"><div class="panel"><div class="eyebrow">GLOBAL EXCHANGE</div><div class="heading">Live Currency Converter</div><p class="sub">ইন্টারনেট থাকলে exchangerate.host-এর public endpoint থেকে আনুমানিক exchange rate আনার চেষ্টা করবে।</p>
+<div class="field"><label>Amount</label><input id="amount" type="number" value="1" step="any"></div><div class="row"><div class="field"><label>From</label><select id="from"><option>BDT</option><option>USD</option><option>EUR</option><option>GBP</option><option>INR</option><option>JPY</option><option>CAD</option><option>AUD</option><option>SAR</option><option>AED</option></select></div><div class="field"><label>To</label><select id="to"><option>USD</option><option>BDT</option><option>INR</option><option>EUR</option><option>GBP</option><option>JPY</option><option>CAD</option><option>AUD</option><option>SAR</option><option>AED</option></select></div></div><button class="action" id="convertCurrency">Convert currency</button><div class="resultbox" id="currencyResult">Rate এখনো লোড হয়নি</div><p class="small">রেট পরিবর্তিত হতে পারে। ব্যাংক, কার্ড বা মানি এক্সচেঞ্জের রেট/ফি আলাদা হতে পারে। এটি আনুমানিক হিসাব, লেনদেনের নিশ্চয়তা নয়।</p></div></section>
+
+<section id="page-formula" class="page hidden"><div class="panel"><div class="eyebrow">HSC SCIENCE REFERENCE</div><div class="heading">Formula Book</div><p class="sub">বিষয় ও অধ্যায় বেছে সূত্র খুঁজে নাও। এই সংস্করণে গুরুত্বপূর্ণ সূত্রের একটি যাচাইকরণযোগ্য ভিত্তি-সংকলন আছে; একে এখনো প্রতিটি বইয়ের প্রতিটি সূত্রের পূর্ণ তালিকা মনে করবে না।</p>
+<div class="formula-controls"><div class="field"><label>Subject</label><select id="subject"><option value="Physics">Physics</option><option value="Chemistry">Chemistry</option><option value="Higher Mathematics">Higher Mathematics</option><option value="Biology">Biology</option></select></div><div class="field"><label>Paper</label><select id="paper"><option value="1">১ম পত্র</option><option value="2">২য় পত্র</option><option value="all">উভয় পত্র</option></select></div></div>
+<div class="field"><label>Search formula / chapter</label><input id="formulaSearch" placeholder="যেমন: বেগ, Ohm, mole, derivative..."></div>
+<div class="field"><label>Chapter</label><select id="chapter"></select></div>
+<div id="formulaList" class="formula-list"></div></div></section>
+
+<section id="page-tools" class="page hidden"><div class="panel"><div class="eyebrow">STUDY & DAILY UTILITIES</div><div class="heading">Everyday Tools</div><p class="sub">প্রয়োজনীয় গাণিতিক ও বিজ্ঞানভিত্তিক solver.</p>
+<div class="toolgrid">
+<div class="tool"><h3>Quadratic Equation Solver</h3><p>ax² + bx + c = 0</p><div class="row"><input id="qa" type="number" placeholder="a"><input id="qb" type="number" placeholder="b"><input id="qc" type="number" placeholder="c"></div><button class="action" onclick="quadratic()">Solve</button><div id="qout" class="resultbox">উত্তর এখানে আসবে</div></div>
+<div class="tool"><h3>Triangle Solver</h3><p>তিনটি বাহু থেকে ক্ষেত্রফল ও পরিসীমা</p><div class="row"><input id="ta" type="number" placeholder="a"><input id="tb" type="number" placeholder="b"><input id="tc" type="number" placeholder="c"></div><button class="action" onclick="triangle()">Calculate</button><div id="tout" class="resultbox">উত্তর এখানে আসবে</div></div>
+<div class="tool"><h3>Percentage Calculator</h3><p>একটি সংখ্যার কত শতাংশ</p><div class="row"><input id="pa" type="number" placeholder="Value"><input id="pb" type="number" placeholder="%"></div><button class="action" onclick="percent()">Calculate</button><div id="pout" class="resultbox">উত্তর এখানে আসবে</div></div>
+<div class="tool"><h3>nCr / nPr Calculator</h3><p>Permutation ও combination</p><div class="row"><input id="nr" type="number" placeholder="n"><input id="rr" type="number" placeholder="r"></div><button class="action" onclick="ncr()">Calculate</button><div id="nout" class="resultbox">উত্তর এখানে আসবে</div></div>
+<div class="tool"><h3>Physics — Ohm's Law</h3><p>V = IR. যেকোনো দুটি মান দাও।</p><div class="row"><input id="ov" type="number" placeholder="V (volt)"><input id="oi" type="number" placeholder="I (amp)"><input id="or" type="number" placeholder="R (ohm)"></div><button class="action" onclick="ohm()">Calculate</button><div id="oout" class="resultbox">কমপক্ষে দুটি মান দাও</div></div>
+<div class="tool"><h3>Chemistry — Mole Calculator</h3><p>n = m/M</p><div class="row"><input id="mass" type="number" placeholder="Mass (g)"><input id="mm" type="number" placeholder="Molar mass (g/mol)"></div><button class="action" onclick="mole()">Calculate moles</button><div id="mout" class="resultbox">মান দিলে ফলাফল আসবে</div></div>
+<div class="tool"><h3>Chemistry — pH Calculator</h3><p>pH = −log₁₀[H⁺]</p><input id="hconc" type="number" placeholder="H+ concentration mol/L"><button class="action" onclick="ph()">Calculate pH</button><div id="phout" class="resultbox">ঘনমাত্রা দিলে pH আসবে</div></div>
+<div class="tool"><h3>Ideal Gas Solver</h3><p>PV = nRT; যেকোনো একটি অজানা</p><div class="row"><input id="gp" type="number" placeholder="P Pa"><input id="gv" type="number" placeholder="V m³"><input id="gn" type="number" placeholder="n mol"><input id="gt" type="number" placeholder="T K"></div><button class="action" onclick="gas()">Solve PV=nRT</button><div id="gout" class="resultbox">তিনটি মান দাও</div></div>
+<div class="tool"><h3>Coordinate Solver</h3><p>দুই বিন্দুর দূরত্ব, ঢাল ও মধ্যবিন্দু</p><div class="row"><input id="x1" type="number" placeholder="x₁"><input id="y1" type="number" placeholder="y₁"><input id="x2" type="number" placeholder="x₂"><input id="y2" type="number" placeholder="y₂"></div><button class="action" onclick="coord()">Calculate</button><div id="coout" class="resultbox">চারটি স্থানাঙ্ক দাও</div></div>
+<div class="tool"><h3>Density & Pressure</h3><p>ρ = m/V; P = F/A</p><div class="row"><input id="dm" type="number" placeholder="Mass kg"><input id="dv" type="number" placeholder="Volume m³"><input id="df" type="number" placeholder="Force N"><input id="da" type="number" placeholder="Area m²"></div><button class="action" onclick="density()">Calculate</button><div id="dout" class="resultbox">মান দাও</div></div>
+<div class="tool"><h3>Molarity & Dilution</h3><p>M₁V₁ = M₂V₂; একটি অজানা রাখো</p><div class="row"><input id="m1" type="number" placeholder="M1"><input id="v1" type="number" placeholder="V1"><input id="m2" type="number" placeholder="M2"><input id="v2" type="number" placeholder="V2"></div><button class="action" onclick="dilution()">Solve dilution</button><div id="diout" class="resultbox">তিনটি মান দাও</div></div>
+<div class="tool"><h3>Statistics Calculator</h3><p>কমা দিয়ে সংখ্যা লিখো</p><input id="stats" placeholder="2, 4, 4, 6, 8"><button class="action" onclick="statistics()">Calculate statistics</button><div id="sout" class="resultbox">সংখ্যাগুলো লিখো</div></div>
+<div class="tool"><h3>Unit Converter</h3><p>দৈর্ঘ্য, ভর, সময় ও তাপমাত্রা</p><div class="row"><input id="unitValue" type="number" placeholder="Value"><select id="unitType"><option value="km-mi">km → mile</option><option value="mi-km">mile → km</option><option value="m-ft">metre → feet</option><option value="ft-m">feet → metre</option><option value="kg-lb">kg → pound</option><option value="lb-kg">pound → kg</option><option value="c-f">°C → °F</option><option value="f-c">°F → °C</option><option value="h-s">hour → second</option><option value="s-h">second → hour</option><option value="l-ml">litre → mL</option><option value="ml-l">mL → litre</option></select></div><button class="action" onclick="unitConvert()">Convert</button><div id="uout" class="resultbox">মান লিখে Convert চাপো</div></div>
+<div class="tool"><h3>Projectile Motion</h3><p>বায়ুর বাধা উপেক্ষা; g = 9.80665 m/s²</p><div class="row"><input id="speed" type="number" placeholder="Speed m/s"><input id="theta" type="number" placeholder="Angle °"></div><button class="action" onclick="projectile()">Calculate motion</button><div id="prout" class="resultbox">বেগ ও কোণ লিখো</div></div>
+<div class="tool"><h3>Lens & Magnification</h3><p>1/f = 1/v − 1/u (Cartesian sign convention)</p><div class="row"><input id="lf" type="number" placeholder="f"><input id="lu" type="number" placeholder="u"></div><button class="action" onclick="lens()">Solve lens</button><div id="lout" class="resultbox">f ও u লিখো</div></div>
+<div class="tool"><h3>Gas Molar Mass</h3><p>M = dRT/P; SI units</p><div class="row"><input id="gd" type="number" placeholder="Density kg/m³"><input id="gdp" type="number" placeholder="Pressure Pa"><input id="gdt" type="number" placeholder="Temperature K"></div><button class="action" onclick="gasMass()">Find molar mass</button><div id="gmout" class="resultbox">মানগুলো লিখো</div></div>
+</div></div></section>
+<footer>SHAF CALC · MADE FOR STUDY & EVERYDAY CALCULATIONS</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>Number.isFinite(n)?Number(n.toPrecision(11)).toString():"Undefined";
+let expr="",ans=0,deg=true,history=[];
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hidden",p.id!=="page-"+b.dataset.page));}));
+function render(){$("expr").textContent=expr;$("display").textContent=expr||"0";$("angle").textContent=deg?"DEG MODE":"RAD MODE"}
+function insert(v){if(v==="DEG"||v==="RAD"){deg=v==="DEG";render();return}if(v==="AC"){expr="";render();return}if(v==="DEL"){expr=expr.slice(0,-1);render();return}if(v==="="){calculate();return}expr+=v;render()}
+$("keys").addEventListener("click",e=>{let b=e.target.closest("button[data-v]");if(b)insert(b.dataset.v)});
+function factorial(n){if(n<0||!Number.isInteger(n)||n>170)throw Error("Factorial-এর জন্য ০ থেকে ১৭০ পর্যন্ত পূর্ণসংখ্যা প্রয়োজন");let r=1;for(let i=2;i<=n;i++)r*=i;return r}
+function tokenize(s){let out=[],i=0;while(i<s.length){let c=s[i];if(/\s/.test(c)){i++;continue}if(/[0-9.]/.test(c)){let m=s.slice(i).match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);if(!m)throw Error("সংখ্যা ভুল");out.push({t:"num",v:Number(m[0])});i+=m[0].length;continue}if(/[a-zA-Z]/.test(c)){let m=s.slice(i).match(/^[a-zA-Z]+/)[0];out.push({t:"id",v:m});i+=m.length;continue}if("+-*/^!()%".includes(c)){out.push({t:c,v:c});i++;continue}throw Error("অজানা চিহ্ন: "+c)}return out}
+function evaluate(source){let s=source.replace(/π/g,"pi").replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");let toks=tokenize(s),p=0;
+const peek=()=>toks[p],take=()=>toks[p++],need=t=>{if(!peek()||peek().t!==t)throw Error("বন্ধনী বা operator পরীক্ষা করো");return take()};
+function primary(){let t=peek();if(!t)throw Error("অসম্পূর্ণ expression");if(t.t==="+"||t.t==="-"){take();let x=primary();return t.t==="-"?-x:x}
+if(t.t==="num"){take();return t.v}
+if(t.t==="("){take();let x=add();need(")");return x}
+if(t.t==="id"){take();let n=t.v.toLowerCase();if(n==="pi")return Math.PI;if(n==="e")return Math.E;if(n==="ans")return ans;
+if(peek()&&peek().t==="("){take();let x=add();need(")");let a=deg?Math.PI/180:1;switch(n){case"sin":return Math.sin(x*a);case"cos":return Math.cos(x*a);case"tan":return Math.tan(x*a);case"asin":return (Math.asin(x)*180/Math.PI)*(deg?1:Math.PI/180);case"acos":return (Math.acos(x)*180/Math.PI)*(deg?1:Math.PI/180);case"atan":return (Math.atan(x)*180/Math.PI)*(deg?1:Math.PI/180);case"sqrt":return Math.sqrt(x);case"log":return Math.log10(x);case"ln":return Math.log(x);case"exp":return Math.exp(x);case"abs":return Math.abs(x);default:throw Error("Unknown function "+n)}}throw Error("Unknown constant "+n)}
+throw Error("Expression পরীক্ষা করো")}
+function post(){let x=primary();while(peek()&&(peek().t==="!"||peek().t==="%")){let op=take().t;x=op==="!"?factorial(x):x/100}return x}
+function power(){let x=post();if(peek()&&peek().t==="^"){take();x=Math.pow(x,power())}return x}
+function mul(){let x=power();while(peek()&&["*","/"].includes(peek().t)){let o=take().t,y=power();x=o==="*"?x*y:x/y}return x}
+function add(){let x=mul();while(peek()&&["+","-"].includes(peek().t)){let o=take().t,y=mul();x=o==="+"?x+y:x-y}return x}
+let v=add();if(p<toks.length)throw Error("Expression-এর শেষে অতিরিক্ত অংশ আছে");if(!Number.isFinite(v))throw Error("এই হিসাবের বাস্তব ফল নেই");return v}
+function calculate(){try{let v=evaluate(expr);ans=v;$("display").textContent=fmt(v);$("calcstate").textContent="SUCCESS";history.unshift({e:expr,v:fmt(v)});history=history.slice(0,12);renderHistory();expr=fmt(v);$("expr").textContent="";}catch(e){$("calcstate").textContent="CHECK INPUT";$("display").textContent=e.message}}
+function renderHistory(){$("history").innerHTML=history.length?history.map((h,i)=>`<div class="history"><span>${escapeHtml(h.e)} = <b>${escapeHtml(h.v)}</b></span><button onclick="useHistory(${i})">Use</button></div>`).join(""):"এখনো কোনো হিসাব নেই।"}
+function useHistory(i){expr=history[i].e;render()}$("clearHistory").onclick=()=>{history=[];renderHistory()};
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.addEventListener("keydown",e=>{if(e.target.matches("input,select"))return;if(/[0-9.+\-*/()%^]/.test(e.key)&&e.key.length===1){insert(e.key)}else if(e.key==="Enter"){e.preventDefault();calculate()}else if(e.key==="Backspace"){insert("DEL")}});
+const chapters={
+"Physics":{
+"1":["ভৌত জগৎ ও পরিমাপ",["মাত্রা সমীকরণ: [Q] = [MᵃLᵇTᶜ]","শতকরা ত্রুটি: (Δx/x)×100%","আপেক্ষিক ত্রুটি: Δx/x","গড় মান: x̄ = (x₁+x₂+...+xₙ)/n"]],
+"2":["ভেক্টর",["Aₓ = A cosθ; Aᵧ = A sinθ","A·B = AB cosθ","|A×B| = AB sinθ","R = √(A²+B²+2ABcosθ)","tanα = (B sinθ)/(A+B cosθ)"]],
+"3":["গতিবিদ্যা",["v = u + at","s = ut + ½at²","v² = u² + 2as","sₙ = u + (a/2)(2n−1)","v = dx/dt; a = dv/dt = d²x/dt²"]],
+"4":["নিউটনীয় বলবিদ্যা",["F = ma","ভরবেগ p = mv","Impulse J = FΔt = Δp","ঘর্ষণ বল f = μN","কেন্দ্রমুখী বল F = mv²/r = mω²r"]],
+"5":["কাজ, শক্তি ও ক্ষমতা",["W = Fs cosθ","K = ½mv²","U = mgh","P = W/t = Fv","Work-energy theorem: Wnet = ΔK"]],
+"6":["মহাকর্ষ ও অভিকর্ষ",["F = Gm₁m₂/r²","g = GM/R²","অভিকর্ষীয় বিভব V = −GM/r","মুক্তিবেগ vₑ = √(2GM/R) = √(2gR)","কক্ষীয় বেগ v₀ = √(GM/r)"]],
+"7":["পদার্থের গাঠনিক ধর্ম",["চাপ P = F/A","ঘনত্ব ρ = m/V","পীড়ন = F/A; বিকৃতি = ΔL/L","ইয়ং গুণাঙ্ক Y = (F/A)/(ΔL/L)","পৃষ্ঠটান T = F/l"]],
+"8":["পর্যাবৃত্ত গতি",["T = 1/f; ω = 2πf","সরল ছন্দিত গতি: a = −ω²x","x = A sin(ωt+φ)","স্প্রিং: T = 2π√(m/k)","সরল দোলক: T = 2π√(l/g)"]],
+"9":["তরঙ্গ",["v = fλ","y = A sin(ωt−kx)","তীব্রতা I ∝ A²","Beat frequency = |f₁−f₂|","স্থির তরঙ্গ: L = nλ/2 (দুই প্রান্ত স্থির)"]],
+"10":["আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব",["PV = nRT","P = ⅓ρcᵣₘₛ²","cᵣₘₛ = √(3RT/M)","গড় অনুবীক্ষণিক গতিশক্তি = 3kT/2","গ্যাসের ঘনত্ব ρ = PM/RT"]]
+},
+"Chemistry":{
+"1":["ল্যাবরেটরির নিরাপদ ব্যবহার",["ঘনমাত্রা (M) = দ্রবের মোল / দ্রবণের আয়তন (L)","ভর শতকরা = (দ্রবের ভর/দ্রবণের ভর)×100%","পাতলাকরণ: M₁V₁ = M₂V₂"]],
+"2":["গুণগত রসায়ন",["মোল সংখ্যা n = N/Nₐ","N = nNₐ; Nₐ = 6.022×10²³ mol⁻¹","ভর সংখ্যা A = প্রোটন সংখ্যা Z + নিউট্রন সংখ্যা N","আপেক্ষিক পারমাণবিক ভর = আইসোটোপগুলোর weighted average"]],
+"3":["মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন",["কার্যকর নিউক্লীয় আধান Zₑff ≈ Z − shielding","Formal charge = valence e⁻ − nonbonding e⁻ − ½(bonding e⁻)","বন্ধনক্রম = (bonding e⁻ − antibonding e⁻)/2","তড়িৎঋণাত্মকতার পার্থক্য Δχ = |χA−χB|"]],
+"4":["রাসায়নিক পরিবর্তন",["pH = −log[H⁺]","pOH = −log[OH⁻]","pH + pOH = 14 (২৫°C-এ)","Kc = [products]ᵐ/[reactants]ⁿ","ΔG = ΔH − TΔS","Kp = Kc(RT)^(Δn)"]],
+"5":["কর্মমুখী রসায়ন",["শতকরা ফলন = (প্রকৃত ফলন/তাত্ত্বিক ফলন)×100%","ভর সংরক্ষণ: বিক্রিয়কের মোট ভর = উৎপাদের মোট ভর","দ্রবণের ppm ≈ (দ্রবের ভর/দ্রবণের ভর)×10⁶"]],
+"6":["পরিবেশ রসায়ন",["pH = −log[H⁺]","ppm = (দূষকের ভর/নমুনার ভর)×10⁶","Henry's law: p = kH x","অম্লবৃষ্টি: সাধারণত pH < 5.6"]],
+"7":["জৈব রসায়ন",["আলকেন: CₙH₂ₙ₊₂","আলকিন: CₙH₂ₙ","আলকাইন: CₙH₂ₙ₋₂","অ্যালকোহল (এক-হাইড্রিক, সম্পৃক্ত): CₙH₂ₙ₊₁OH","Degree of unsaturation (DBE) = (2C+2+N−H−X)/2"]],
+"8":["পরিমাণগত রসায়ন",["মোল: n = m/M","কণা সংখ্যা: N = nNₐ","মোলারিটি M = n/V(L)","মোলালিটি m = n দ্রব / kg দ্রাবক","গ্যাস: PV = nRT","সমতুল্য ভর = মোলার ভর / n-factor"]],
+"9":["তড়িৎ রসায়ন",["Q = It","১ মোল ইলেকট্রনের চার্জ = F ≈ 96485 C mol⁻¹","m = MIt/(nF)","Ecell = Ecathode − Eanode","ΔG = −nFEcell","Nernst: E = E° − (0.0591/n)log Q (২৫°C)"]],
+"10":["অর্থনৈতিক রসায়ন",["শতকরা বিশুদ্ধতা = (বিশুদ্ধ পদার্থের ভর/নমুনার ভর)×100%","শতকরা ফলন = (প্রকৃত ফলন/তাত্ত্বিক ফলন)×100%"]]
+},
+"Higher Mathematics":{
+"1":["ম্যাট্রিক্স ও নির্ণায়ক",["AB ≠ BA (সাধারণত)","|AB| = |A||B|","A⁻¹ = adj(A)/|A|, যদি |A|≠0","২×২ determinant: |a b; c d| = ad−bc","Cramer's rule: x = Dₓ/D; y = Dᵧ/D"]],
+"2":["ভেক্টর",["|a| = √(a₁²+a₂²+a₃²)","a·b = |a||b|cosθ","a×b = determinant(i,j,k; a₁,a₂,a₃; b₁,b₂,b₃)","দুই ভেক্টরের মধ্যবর্তী কোণ cosθ = (a·b)/(|a||b|)"]],
+"3":["সরলরেখা",["y−y₁ = m(x−x₁)","y = mx+c","ax+by+c=0 রেখার ঢাল m=−a/b","দূরত্ব d = |ax₁+by₁+c|/√(a²+b²)","দুই বিন্দুর দূরত্ব = √((x₂−x₁)²+(y₂−y₁)²)"]],
+"4":["বৃত্ত",["(x−h)²+(y−k)² = r²","x²+y²+2gx+2fy+c=0","কেন্দ্র = (−g,−f); r = √(g²+f²−c)","স্পর্শকের শর্ত: কেন্দ্র থেকে রেখার দূরত্ব = r"]],
+"5":["বিন্যাস ও সমাবেশ",["nPr = n!/(n−r)!","nCr = n!/[r!(n−r)!]","nCr = nC(n−r)","বৃত্তীয় বিন্যাস = (n−1)! (সব পৃথক হলে)"]],
+"6":["ত্রিকোণমিতিক অনুপাত",["sin²θ + cos²θ = 1","1 + tan²θ = sec²θ","1 + cot²θ = cosec²θ","sin(A±B)=sinAcosB±cosAsinB","cos(A±B)=cosAcosB∓sinAsinB","tan(A±B)=(tanA±tanB)/(1∓tanAtanB)"]],
+"7":["সংযুক্ত কোণ ও ত্রিকোণমিতিক সমীকরণ",["sin2θ = 2sinθcosθ","cos2θ = cos²θ−sin²θ = 1−2sin²θ","tan2θ = 2tanθ/(1−tan²θ)","sin3θ = 3sinθ−4sin³θ"]],
+"8":["ফাংশন ও লেখচিত্র",["(f∘g)(x)=f(g(x))","(f⁻¹∘f)(x)=x (যেখানে inverse সংজ্ঞায়িত)","জোড় ফাংশন: f(−x)=f(x)","বিজোড় ফাংশন: f(−x)=−f(x)"]],
+"9":["অন্তরীকরণ",["d(xⁿ)/dx = nxⁿ⁻¹","d(sin x)/dx = cos x","d(cos x)/dx = −sin x","d(eˣ)/dx = eˣ","d(ln x)/dx = 1/x","Product: (uv)'=u'v+uv'","Quotient: (u/v)'=(vu'−uv')/v²","Chain rule: dy/dx=(dy/du)(du/dx)"]],
+"10":["যোগজীকরণ",["∫xⁿdx = xⁿ⁺¹/(n+1)+C, n≠−1","∫1/x dx = ln|x|+C","∫eˣdx = eˣ+C","∫sin x dx = −cos x+C","∫cos x dx = sin x+C","∫u dv = uv−∫v du"]],
+"11":["বাস্তব সংখ্যা ও অসমতা",["|x| = x (x≥0), −x (x<0)","a>b হলে a+c>b+c","a>b, c>0 হলে ac>bc; c<0 হলে ac<bc"]],
+"12":["রৈখিক প্রোগ্রাম",["Objective function: Z = ax+by","সীমাবদ্ধ শর্তগুলো linear inequalities","সর্বোচ্চ/সর্বনিম্ন মান feasible region-এর corner point-এ পরীক্ষা"]],
+"13":["জটিল সংখ্যা",["z = a+ib; i² = −1","|z| = √(a²+b²)","z z̄ = |z|²","Polar form: z = r(cosθ+i sinθ)","De Moivre: [r(cosθ+i sinθ)]ⁿ = rⁿ(cos nθ+i sin nθ)"]],
+"14":["বহুপদী ও দ্বিপদী বিস্তৃতি",["(a+b)ⁿ = Σ ⁿCᵣ aⁿ⁻ʳbʳ","দ্বিঘাতের মূলের যোগফল = −b/a","দ্বিঘাতের মূলের গুণফল = c/a","Remainder theorem: f(x) কে (x−a) দিয়ে ভাগশেষ f(a)"]],
+"15":["কণিক",["পরাবৃত্ত: y²=4ax; focus (a,0)","উপবৃত্ত: x²/a²+y²/b²=1; c²=a²−b²","অধিবৃত্ত: x²/a²−y²/b²=1; c²=a²+b²","বৃত্ত: x²+y²=r²"]],
+"16":["বিপরীত ত্রিকোণমিতি",["sin⁻¹x + cos⁻¹x = π/2","tan⁻¹x + cot⁻¹x = π/2 (প্রধান মানের উপযুক্ত পরিসরে)","tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy)) (branch শর্তসাপেক্ষ)"]],
+"17":["স্থিতিবিদ্যা",["বলগুলোর সাম্য: ΣFₓ=0, ΣFᵧ=0","মুহূর্ত = বল × লম্ব দূরত্ব","সাম্যাবস্থা: Στ=0","ঘর্ষণ: F≤μN; সীমান্তে F=μN"]],
+"18":["সমতলে বস্তুকণার গতি",["s=ut+½at²","v=u+at","v²=u²+2as","প্রক্ষেপণের পাল্লা R=u²sin2θ/g","সর্বোচ্চ উচ্চতা H=u²sin²θ/(2g)","উড্ডয়নকাল T=2u sinθ/g"]],
+"19":["বিস্তার ও সম্ভাবনা",["P(A)=n(A)/n(S) (সমসম্ভাব্য ফল)","P(A')=1−P(A)","P(A∪B)=P(A)+P(B)−P(A∩B)","স্বাধীন হলে P(A∩B)=P(A)P(B)"]]
+},
+"Biology":{
+"1":["কোষ ও এর গঠন",["কোষচক্রের সময়কাল = G₁ + S + G₂ + M","DNA-তে Chargaff rule: A=T; G=C (দ্বিসূত্রক DNA)","নিউক্লিওটাইড = নাইট্রোজেন বেস + পেন্টোজ + ফসফেট"]],
+"2":["কোষ বিভাজন",["মাইটোসিসে কন্যা কোষের ক্রোমোজোম সংখ্যা = মাতৃকোষের সমান","মিয়োসিসে কন্যা কোষের ক্রোমোজোম সংখ্যা = মাতৃকোষের অর্ধেক","মানুষের দেহকোষে 2n=46; গ্যামেটে n=23"]],
+"3":["কোষ রসায়ন",["প্রকাশ-সংশ্লেষণ: 6CO₂+6H₂O → C₆H₁₂O₆+6O₂","বায়বীয় শ্বসন: C₆H₁₂O₆+6O₂ → 6CO₂+6H₂O+শক্তি","জলীয় বিভব: Ψw = Ψs + Ψp"]],
+"4":["অণুজীব",["বৃদ্ধি (সরল বিভাজনে): N = N₀×2ⁿ","জীবাণুর generation time g = t/n","লগ পর্যায়ে বৃদ্ধি: Nt = N₀eᵏᵗ"]],
+"5":["শৈবাল ও ছত্রাক",["ছত্রাকের হাইফা সমষ্টি = মাইসেলিয়াম","শৈবালের প্রধান সালোকসংশ্লেষী রঞ্জক ক্লোরোফিল a; অন্যান্য রঞ্জক গোষ্ঠীভেদে ভিন্ন"]],
+"6":["ব্রায়োফাইটা ও টেরিডোফাইটা",["হ্যাপ্লয়েড গ্যামেটোফাইট (n) ও ডিপ্লয়েড স্পোরোফাইট (2n) পর্যায়ক্রমে ঘটে","নিষেক: n+n → 2n (জাইগোট)"]],
+"7":["নগ্নবীজী ও আবৃতবীজী উদ্ভিদ",["দ্বিনিষেক: একটি শুক্রাণু + ডিম্বাণু → 2n জাইগোট; অন্যটি + দুই polar nuclei → 3n endosperm"]],
+"8":["টিস্যু ও টিস্যুতন্ত্র",["বৃদ্ধি বলয়: ভাস্কুলার ক্যাম্বিয়ামের কার্যকলাপে গৌণ বৃদ্ধি","পরিবহন হার = পরিবাহিত পদার্থের পরিমাণ/সময়"]],
+"9":["উদ্ভিদ শারীরতত্ত্ব",["প্রস্বেদন হার = নির্দিষ্ট সময়ে হারানো পানির পরিমাণ","Q₁₀ = (R₂/R₁)^[10/(T₂−T₁)]","জলীয় বিভব Ψw = Ψs + Ψp"]],
+"10":["উদ্ভিদ প্রজনন",["পরাগায়ন: পরাগধানী থেকে গর্ভমুণ্ডে পরাগরেণু স্থানান্তর","অঙ্কুরোদ্গম হার (%) = অঙ্কুরিত বীজ/মোট বীজ ×100"]],
+"11":["জীবপ্রযুক্তি",["PCR-এ প্রতিটি চক্রে আদর্শভাবে DNA পরিমাণ দ্বিগুণ: N=N₀×2ⁿ","রিকম্বিন্যান্ট DNA = ভিন্ন উৎসের DNA খণ্ডের সংযোজন"]],
+"12":["জীবের পরিবেশ ও বিস্তার",["জনঘনত্ব = মোট জীবের সংখ্যা/একক ক্ষেত্রফল","বৃদ্ধির সূচকীয় মডেল: dN/dt=rN","লজিস্টিক মডেল: dN/dt=rN(1−N/K)"]],
+"13":["প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস",["প্রজাতি: স্বাভাবিক অবস্থায় আন্তঃপ্রজননক্ষম ও উর্বর সন্তান উৎপাদনকারী জীবগোষ্ঠী"]],
+"14":["প্রাণীর পরিচিতি: হাইড্রা, ঘাসফড়িং ও রুই",["হাইড্রার অযৌন প্রজনন: budding","রুই মাছের হৃদপিণ্ডে ২টি প্রকোষ্ঠ; একক রক্তসঞ্চালন"]],
+"15":["পরিপাক ও শোষণ",["BMI = ভর(kg)/উচ্চতা²(m²)","শক্তির মান: ১ g carbohydrate ≈ ৪ kcal; protein ≈ ৪ kcal; fat ≈ ৯ kcal"]],
+"16":["রক্ত ও সঞ্চালন",["হৃদস্পন্দনের হার × প্রতি স্পন্দনে রক্তের আয়তন = Cardiac output","রক্তচাপ = সিস্টোলিক/ডায়াস্টোলিক চাপ","মানুষের স্বাভাবিক পূর্ণ রক্তচক্রে pulmonary ও systemic circulation থাকে"]],
+"17":["শ্বাসক্রিয়া ও শ্বসন",["Tidal volume: স্বাভাবিক এক শ্বাসে আদান-প্রদানকৃত বায়ু","Minute ventilation = tidal volume × respiratory rate","শ্বাসপ্রশ্বাসের quotient RQ = উৎপন্ন CO₂/ব্যবহৃত O₂"]],
+"18":["বর্জ্য ও নিষ্কাশন",["নির্গমন হার = একক সময়ে নির্গত বর্জ্যের পরিমাণ","GFR = প্রতি মিনিটে glomeruli-তে ছাঁকিত তরলের আয়তন"]],
+"19":["চলন ও অঙ্গচালনা",["পেশির কাজ W = F×d","অস্থিসন্ধিতে torque = বল × লম্ব বাহু"]],
+"20":["সমন্বয় ও নিয়ন্ত্রণ",["স্নায়ু প্রবাহের গতি = দূরত্ব/সময়","হরমোনের কার্যকারিতা নির্ভর করে concentration ও receptor response-এর উপর"]],
+"21":["মানব জীবনের ধারাবাহিকতা",["মানব নিষেকে n+n → 2n zygote","মাসিক চক্র গড়ে প্রায় ২৮ দিন; ব্যক্তিভেদে পরিবর্তনশীল"]],
+"22":["মানবদেহের প্রতিরক্ষা",["Antigen–antibody binding নির্দিষ্ট; antibody সাধারণত Y-আকৃতির immunoglobulin"]],
+"23":["জিনতত্ত্ব ও বিবর্তন",["Hardy–Weinberg: p+q=1; p²+2pq+q²=1","এক সংকর ক্রসে Mendelian phenotype ratio সাধারণত 3:1 (সম্পূর্ণ প্রকটতায়)","Genotype ratio: 1:2:1 (Aa×Aa)"]],
+"24":["প্রাণীর আচরণ",["আচরণগত প্রতিক্রিয়া = উদ্দীপক → স্নায়বিক/হরমোনীয় সমন্বয় → প্রতিক্রিয়া"]]
+}};
+function chapterOptions(){let s=$("subject").value,p=$("paper").value,arr=Object.entries(chapters[s]).filter(([k])=>p==="all"||(s==="Physics"||s==="Chemistry"||s==="Higher Mathematics"||s==="Biology"?true:true));$("chapter").innerHTML='<option value="all">সব অধ্যায়</option>'+arr.map(([k,v])=>`<option value="${k}">অধ্যায় ${k}: ${v[0]}</option>`).join("");renderFormulas()}
+function renderFormulas(){let s=$("subject").value,ch=$("chapter").value,q=$("formulaSearch").value.toLowerCase();let items=Object.entries(chapters[s]).filter(([k])=>ch==="all"||k===ch).flatMap(([k,v])=>v[1].map(f=>({chapter:k,name:v[0],f}))).filter(x=>(x.name+" "+x.f).toLowerCase().includes(q));$("formulaList").innerHTML=items.length?items.map(x=>`<div class="formula"><h4>অধ্যায় ${x.chapter}: ${escapeHtml(x.name)}</h4><div class="equation">${escapeHtml(x.f)}</div><span class="tag">${escapeHtml(s)}</span><span class="tag">HSC Reference</span></div>`).join(""):'<div class="resultbox">এই অনুসন্ধানে কোনো সূত্র পাওয়া যায়নি।</div>'}
+$("subject").onchange=chapterOptions;$("paper").onchange=chapterOptions;$("chapter").onchange=renderFormulas;$("formulaSearch").oninput=renderFormulas;chapterOptions();
+async function convertCurrency(){let a=Number($("amount").value),f=$("from").value,t=$("to").value;$("currencyResult").textContent="রেট আনা হচ্ছে…";try{let r=await fetch(`https://open.er-api.com/v6/latest/${f}`);if(!r.ok)throw Error("Rate service unavailable");let j=await r.json();if(j.result!=="success"||!j.rates[t])throw Error("এই মুদ্রার রেট পাওয়া যায়নি");let rate=j.rates[t];$("currencyResult").innerHTML=`<b>${fmt(a)} ${f} = ${fmt(a*rate)} ${t}</b><br>১ ${f} = ${fmt(rate)} ${t}<br><span class="small">শেষ আপডেট: ${escapeHtml(j.time_last_update_utc||"সার্ভার সময় অনুপলব্ধ")}</span>`}catch(e){$("currencyResult").textContent="রেট আনা যায়নি। ইন্টারনেট সংযোগ বা সার্ভার পরীক্ষা করো।"}}
+$("convertCurrency").onclick=convertCurrency;
+function val(id){return Number($(id).value)}function out(id,s){$(id).textContent=s}
+function quadratic(){let a=val("qa"),b=val("qb"),c=val("qc");if(!a){out("qout","a শূন্য হতে পারবে না।");return}let d=b*b-4*a*c;if(d>=0)out("qout",`Discriminant = ${fmt(d)}; x₁ = ${fmt((-b+Math.sqrt(d))/(2*a))}; x₂ = ${fmt((-b-Math.sqrt(d))/(2*a))}`);else out("qout",`জটিল মূল: ${fmt(-b/(2*a))} ± ${fmt(Math.sqrt(-d)/(2*a))}i`)}
+function triangle(){let a=val("ta"),b=val("tb"),c=val("tc"),s=(a+b+c)/2;if(!a||!b||!c||a+b<=c||a+c<=b||b+c<=a){out("tout","বৈধ তিনটি বাহু দাও।");return}out("tout",`পরিসীমা = ${fmt(a+b+c)}; ক্ষেত্রফল = ${fmt(Math.sqrt(s*(s-a)*(s-b)*(s-c)))}`)}
+function percent(){out("pout",`${fmt(val("pa")*val("pb")/100)} (${fmt(val("pb"))}% of ${fmt(val("pa"))})`)}
+function fact(n){if(n<0||!Number.isInteger(n)||n>170)throw Error("০–১৭০ পূর্ণসংখ্যা দাও");let x=1;for(let i=2;i<=n;i++)x*=i;return x}
+function ncr(){let n=val("nr"),r=val("rr");if(!Number.isInteger(n)||!Number.isInteger(r)||n<0||r<0||r>n||n>170){out("nout","০≤r≤n≤১৭০ পূর্ণসংখ্যা দাও।");return}let p=fact(n)/fact(n-r),c=p/fact(r);out("nout",`nPr = ${fmt(p)}; nCr = ${fmt(c)}`)}
+function ohm(){let v=$("ov").value===""?null:val("ov"),i=$("oi").value===""?null:val("oi"),r=$("or").value===""?null:val("or");let count=[v,i,r].filter(x=>x!==null).length;if(count<2){out("oout","কমপক্ষে দুটি মান দাও।");return}if(v===null)v=i*r;if(i===null)i=v/r;if(r===null)r=v/i;out("oout",`V = ${fmt(v)} V; I = ${fmt(i)} A; R = ${fmt(r)} Ω; P = ${fmt(v*i)} W`)}
+function mole(){let m=val("mass"),M=val("mm");if(M<=0){out("mout","মোলার ভর শূন্যের বেশি হতে হবে।");return}let n=m/M;out("mout",`মোল = ${fmt(n)} mol; কণা = ${fmt(n*6.02214076e23)}`)}
+function ph(){let h=val("hconc");out("phout",h>0?`pH = ${fmt(-Math.log10(h))}`:"H⁺ concentration শূন্যের বেশি হতে হবে।")}
+function gas(){let ids=["gp","gv","gn","gt"],v=ids.map(id=>$(id).value===""?null:val(id)),missing=v.map((x,i)=>x===null?i:-1).filter(i=>i>=0);if(missing.length!==1){out("gout","ঠিক তিনটি মান দাও এবং একটি ফাঁকা রাখো।");return}let [p,V,n,T]=v,R=8.314462618,k=missing[0];let z=k===0?n*R*T/V:k===1?n*R*T/p:k===2?p*V/(R*T):p*V/(n*R);out("gout",`${["P (Pa)","V (m³)","n (mol)","T (K)"][k]} = ${fmt(z)}`)}
+function coord(){let x1=val("x1"),y1=val("y1"),x2=val("x2"),y2=val("y2"),dx=x2-x1,dy=y2-y1;out("coout",`দূরত্ব = ${fmt(Math.hypot(dx,dy))}; ঢাল = ${dx===0?"অসংজ্ঞায়িত":fmt(dy/dx)}; মধ্যবিন্দু = (${fmt((x1+x2)/2)}, ${fmt((y1+y2)/2)})`)}
+function density(){let m=$("dm").value===""?null:val("dm"),v=$("dv").value===""?null:val("dv"),f=$("df").value===""?null:val("df"),a=$("da").value===""?null:val("da"),s=[];if(m!==null&&v>0)s.push("ঘনত্ব ρ = "+fmt(m/v)+" kg/m³");if(f!==null&&a>0)s.push("চাপ P = "+fmt(f/a)+" Pa");out("dout",s.join("; ")||"ঘনত্বের জন্য ভর ও আয়তন; চাপের জন্য বল ও ক্ষেত্রফল দাও।")}
+function dilution(){let ids=["m1","v1","m2","v2"],v=ids.map(id=>$(id).value===""?null:val(id)),mi=v.map((x,i)=>x===null?i:-1).filter(i=>i>=0);if(mi.length!==1){out("diout","ঠিক তিনটি মান দাও, একটি ফাঁকা রাখো।");return}let [a,b,c,d]=v,k=mi[0],z=k===0?c*d/b:k===1?c*d/a:k===2?a*b/d:a*b/c;out("diout",`${ids[k]} = ${fmt(z)}`)}
+function statistics(){let a=$("stats").value.split(",").map(Number).filter(Number.isFinite).sort((x,y)=>x-y);if(!a.length){out("sout","বৈধ সংখ্যা লিখো।");return}let mean=a.reduce((x,y)=>x+y,0)/a.length,mid=a.length%2?a[(a.length-1)/2]:(a[a.length/2-1]+a[a.length/2])/2,counts={};a.forEach(x=>counts[x]=(counts[x]||0)+1);let max=Math.max(...Object.values(counts)),mode=Object.keys(counts).filter(k=>counts[k]===max&&max>1).join(", ")||"নেই";let sd=Math.sqrt(a.reduce((s,x)=>s+(x-mean)**2,0)/a.length);out("sout",`n=${a.length}; গড়=${fmt(mean)}; মধ্যক=${fmt(mid)}; প্রচুরক=${mode}; ব্যাপ্তি=${fmt(a[a.length-1]-a[0])}; Population SD=${fmt(sd)}`)}
+function unitConvert(){let x=val("unitValue"),t=$("unitType").value,m={"km-mi":.621371,"mi-km":1.609344,"m-ft":3.28084,"ft-m":.3048,"kg-lb":2.20462262,"lb-kg":.45359237,"h-s":3600,"s-h":1/3600,"l-ml":1000,"ml-l":.001},z=t==="c-f"?x*9/5+32:t==="f-c"?(x-32)*5/9:x*m[t];out("uout",fmt(z))}
+function projectile(){let u=val("speed"),a=val("theta")*Math.PI/180,g=9.80665;out("prout",`পাল্লা R = ${fmt(u*u*Math.sin(2*a)/g)} m; সর্বোচ্চ উচ্চতা H = ${fmt(u*u*Math.sin(a)**2/(2*g))} m; উড্ডয়নকাল T = ${fmt(2*u*Math.sin(a)/g)} s`)}
+function lens(){let f=val("lf"),u=val("lu"),den=1/f+1/u;if(!f||!u||den===0){out("lout","শূন্য নয় এমন f ও u দাও; sign convention মিলিয়ে নাও।");return}let v=1/den;out("lout",`v = ${fmt(v)}; magnification m = ${fmt(v/u)}`)}
+function gasMass(){let d=val("gd"),p=val("gdp"),t=val("gdt");if(p<=0){out("gmout","চাপ শূন্যের বেশি হতে হবে।");return}out("gmout",`M = ${fmt(d*8.314462618*t/p)} kg/mol`)}
+if(!navigator.onLine)$("netstatus").textContent="OFFLINE";else $("netstatus").textContent="READY";
+window.addEventListener("online",()=>$("netstatus").textContent="READY");window.addEventListener("offline",()=>$("netstatus").textContent="OFFLINE");
+</script>
+</body>
+</html>
